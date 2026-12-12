@@ -52,8 +52,7 @@ const host = document.getElementById('app-host'), R = host.attachShadow({ mode: 
 R.innerHTML = `<style>${CSS}</style><div id="shell"><header id="hd">Ayo Benkyō</header><main id="v"></main><nav id="nav"></nav><div id="m"></div><div id="pw"></div></div>`;
 const $ = id => R.getElementById(id);
 // ====== KONFIGURASI: tempel URL Web App Apps Script (berakhiran /exec) ======
-const API_URL = 'https://script.google.com/macros/s/AKfycbw-2oEVc96DWzxAhxEBOyE1y2SONmi5PMiAjYQtwQJ3CYEHkvGV1CEQyVLogA3yVa1qWg/exec';
-const GOOGLE_CLIENT_ID = 'GANTI_DENGAN_GOOGLE_CLIENT_ID';   // opsional; kosongkan = login Google disembunyikan
+const API_URL = 'https://script.google.com/macros/s/AKfycbwEWgg4hji_eEcF2J94bXFWhRVIbjXmnTvQlGtf47x9VGRwyXsrrfotmCpCAFU9ETOSQQ/exec';
 // ===========================================================================
 const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function apiRaw(action, data) {
@@ -105,8 +104,17 @@ const S = { tab: 'home', books: [], sel: [], words: {}, bab: '', cat: '', q: '',
             F: { deck: [], i: 0, flip: false, shuffle: false } };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
 const sessionId = 'g-' + uid().slice(0, 12);
+// Hitung pengunjung (anonim): ID acak per browser, dikirim sekali per pembukaan aplikasi. Gagal = diabaikan.
+async function trackVisit() {
+  try {
+    let v = localStorage.getItem('bk-vid');
+    if (!v) { v = uid().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 36); localStorage.setItem('bk-vid', v); }
+    await apiRaw('trackVisit', { visitorId: v });
+  } catch (e) { /* tidak penting: jangan ganggu pengguna */ }
+}
 async function init() {
   render();   // kerangka tampil seketika
+  trackVisit();
   S.pwa.installed = !!(await kvGet('pwinstalled')); S.pwa.snooze = (await kvGet('pwsnooze')) || 0; S.pwa.never = !!(await kvGet('pwnever')); if (standalone()) markInstalled();
   try { navigator.storage?.persist?.(); } catch (e) { /* minta penyimpanan permanen agar progres Guest tidak mudah terhapus */ }
   S.marks = (await kvGet('marks')) || {}; S.favs = (await kvGet('favs')) || {}; S.stat = (await kvGet('stat')) || {}; S.hist = (await kvGet('hist')) || []; S.target = (await kvGet('target')) || 20;
@@ -465,15 +473,9 @@ async function importBackup(f) {
   Object.entries(j.favs || {}).forEach(([k, v]) => { if (!S.favs[k] && !S.favOff[k]) S.favs[k] = v; }); await kvSet('favs', S.favs);
   autoSync(); return add.length;
 }
-function initGoogle() {
-  if (S.auth || GOOGLE_CLIENT_ID.startsWith('GANTI') || !$('gbtn')) return;
-  const go = () => { google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: r => doAuth('loginGoogle', { idToken: r.credential }) }); google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with' }); };
-  if (window.google?.accounts) return go();
-  if (!document.getElementById('gsi')) { const sc = document.createElement('script'); sc.id = 'gsi'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = () => { if ($('gbtn')) go(); }; document.head.appendChild(sc); }
-}
 function vSet() {
   const A = S.auth, pend = S.ans.filter(a => !a.sy).length, y = S.set, b = (a, v, l, on) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}">${l}</button>`;
-  const acc = A ? `<div class="card"><b>Akun</b><p>${E(A.user.displayName)} <span class="tag">${A.user.authType === 'google' ? 'Google · ' + E(A.user.email) : '@' + E(A.user.username)}</span></p>
+  const acc = A ? `<div class="card"><b>Akun</b><p>${E(A.user.displayName)} <span class="tag">@${E(A.user.username)}</span></p>
     <div class="mu">${S.sync.busy ? 'Menyinkronkan…' : S.sync.msg ? E(S.sync.msg) : S.sync.last ? 'Terakhir sinkron: ' + new Date(S.sync.last).toLocaleString('id-ID') : 'Belum sinkron pada sesi ini'} · ${pend} jawaban belum terkirim</div>
     <div class="row"><button class="p" data-a="sync">Sinkronkan sekarang</button><button data-a="logout">Keluar</button></div></div>`
   : `<div class="card"><b>Akun</b><p class="mu">Anda memakai mode Guest. Masuk agar progres tersinkron antar perangkat; progres Guest di browser ini akan digabungkan ke akun.</p>
@@ -481,8 +483,7 @@ function vSet() {
     <input id="lu" placeholder="Username (huruf kecil, angka, _)" autocapitalize="none" autocomplete="username"><input id="lp" type="password" placeholder="Password (minimal 8 karakter)" autocomplete="new-password">
     <div class="row"><button class="p" data-a="register">Daftar</button></div><button class="lnk" data-a="am" data-v="login">Sudah punya akun? Masuk</button>`
     : `<input id="lu" placeholder="Username" autocapitalize="none" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password">
-    <div class="row"><button class="p" data-a="login">Masuk</button></div><button class="lnk" data-a="am" data-v="reg">Belum punya akun? Daftar</button>`}<div id="gbtn" style="margin-top:12px"></div>
-    ${GOOGLE_CLIENT_ID.startsWith('GANTI') ? '<p class="mu">Login Google belum dikonfigurasi (isi GOOGLE_CLIENT_ID).</p>' : ''}</div>`;
+    <div class="row"><button class="p" data-a="login">Masuk</button></div><button class="lnk" data-a="am" data-v="reg">Belum punya akun? Daftar</button>`}</div>`;
   return (S.msgA ? `<div class="card ${S.msgA.startsWith('Gagal') ? 'err' : ''}">${E(S.msgA)}</div>` : '') + acc +
   `<div class="card"><b>Preferensi</b><div class="mu" style="margin-top:8px">Target belajar harian (aktivitas)</div><input id="stg" type="number" min="1" value="${S.target}">
   <div class="mu">Tema</div><div class="chips">${b('th', 'auto', 'Otomatis', y.theme === 'auto')}${b('th', 'light', 'Terang', y.theme === 'light')}${b('th', 'dark', 'Gelap', y.theme === 'dark')}</div>
@@ -608,7 +609,6 @@ function render() {
   if (S.upd) $('v').insertAdjacentHTML('afterbegin', '<div class="card"><b>Versi baru tersedia.</b><div class="row"><button class="p" data-a="reload">Muat ulang sekarang</button></div></div>');
   if (S.offline) $('v').insertAdjacentHTML('afterbegin', '<div class="card mu">Mode offline: memakai materi yang tersimpan. Progres tetap tercatat dan akan disinkronkan saat online.</div>');
   if (S.tab === 'quiz') initCanvas();
-  if (S.tab === 'set') initGoogle();
 }
 R.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || el.matches('select,input')) return;   // jangan render ulang saat memilih dropdown
