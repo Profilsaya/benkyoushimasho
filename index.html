@@ -1,14 +1,5 @@
 <!DOCTYPE html>
 <html lang="id" data-app="1"><head>
-<!-- In-Page Push -->
-<script>(function(s){s.dataset.zone='12477805',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-
-<!-- Vignette -->
-<script>(function(s){s.dataset.zone='12477809',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-
-<!-- Push Notifications -->
-<script src="https://5gvci.com/act/files/tag.min.js?z=12477810" data-cfasync="false" async></script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Benkyō shimasho</title>
@@ -292,11 +283,30 @@ function gen(c) {
   return sh(qs.slice(0, n));
 }
 function newRun(qs, mode, src) { return { src: src || 'manual', qs, i: 0, ans: [], mode, t0: Date.now(), fb: null, strokes: [], reveal: false, sid: 'q-' + uid().slice(0, 12), done: false }; }
+// Iklan Monetag: dimuat hanya sekali, saat tombol Mulai (latihan/ujian) diklik.
+let adsLoaded = false;
+function loadAds() {
+  if (adsLoaded) return; adsLoaded = true;
+  try {
+    const add = (src, zone, cfg) => {
+      const el = document.createElement('script');
+      if (zone) el.dataset.zone = zone;
+      if (cfg) cfg(el);
+      el.src = src;
+      (document.body || document.documentElement).appendChild(el);
+    };
+    add('https://nap5k.com/tag.min.js', '12477805');                 // In-Page Push
+    add('https://n6wxm.com/vignette.min.js', '12477809');            // Vignette
+    add('https://5gvci.com/act/files/tag.min.js?z=12477810', null,   // Push Notifications
+        el => { el.async = true; el.setAttribute('data-cfasync', 'false'); });
+  } catch (e) { /* abaikan */ }
+}
 function startQ() {
   const c = S.Q.cfg, qs = gen(c), n = c.n === 'custom' ? +c.custom || 1 : +c.n;
   if (!qs.length) { S.Q.msg = 'Tidak ada soal valid untuk pengaturan ini. Ubah buku, bab, kategori, atau jenis latihan.'; return; }
   S.Q.msg = !c.per && qs.length < n ? 'Hanya ' + qs.length + ' soal valid yang tersedia.' : '';
   S.Q.run = newRun(qs, c.mode);
+  loadAds();
 }
 function retryQ() { const r = S.Q.run; S.Q.run = newRun(sh(r.ans.filter(a => !a.ok).map(a => ({ ...a.q, o: a.q.o ? sh(a.q.o) : undefined }))), r.mode, r.src); S.Q.msg = ''; }
 function record(q, ok) {
