@@ -49,9 +49,12 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 .sk{background:linear-gradient(90deg,var(--bd),var(--card),var(--bd));background-size:200% 100%;animation:sk 1.3s ease-in-out infinite;border-radius:14px}@keyframes sk{to{background-position:-200% 0}}
 [hidden]{display:none!important}.sb{position:relative}.sb input{padding-right:46px;margin-bottom:10px}.sb button{position:absolute;right:3px;top:3px;min-height:40px;width:40px;padding:0;border:0;background:none;color:var(--mu);font-size:18px;box-shadow:none}
 .lnk{width:100%;margin-top:6px;border:0;background:none;color:var(--pr);min-height:40px;font-size:14px;box-shadow:none}
-.mrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px;height:auto;line-height:1.4}.mrow svg{width:26px;height:26px;stroke:var(--pr)}`;
+.mrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px;height:auto;line-height:1.4}.mrow svg{width:26px;height:26px;stroke:var(--pr)}
+#adq{max-width:760px;margin:0 auto;padding:0 16px}
+.adbox{text-align:center}.adbox .adl{font-size:11px;letter-spacing:.05em;color:var(--mu);margin-bottom:6px}
+.adbox .adf{display:flex;justify-content:center;max-width:100%;overflow:hidden}.adbox iframe{border:0;display:block;max-width:100%}`;
 const host = document.getElementById('app-host'), R = host.attachShadow({ mode: 'open' });
-R.innerHTML = `<style>${CSS}</style><div id="shell"><header id="hd">Ayo Benkyō</header><main id="v"></main><nav id="nav"></nav><div id="m"></div><div id="pw"></div></div>`;
+R.innerHTML = `<style>${CSS}</style><div id="shell"><header id="hd">Ayo Benkyō</header><div id="adq" hidden></div><main id="v"></main><nav id="nav"></nav><div id="m"></div><div id="pw"></div></div>`;
 const $ = id => R.getElementById(id);
 // ====== KONFIGURASI: tempel URL Web App Apps Script (berakhiran /exec) ======
 const API_URL = 'https://script.google.com/macros/s/AKfycbwEWgg4hji_eEcF2J94bXFWhRVIbjXmnTvQlGtf47x9VGRwyXsrrfotmCpCAFU9ETOSQQ/exec';
@@ -213,6 +216,7 @@ function vHome() {
   <div class="card"><b>Target harian</b><div class="row" style="align-items:center"><span>${done} / ${S.target} aktivitas hari ini</span><span style="flex:0 0 auto"><button data-a="tg" data-v="-5">−</button> <button data-a="tg" data-v="5">+</button></span></div>${bar(0, pct)}</div>
   <div class="row"><button class="p" data-a="tab" data-v="card">Mulai belajar</button><button class="p" data-a="tab" data-v="quiz">Mulai latihan</button></div>
   <div class="row" style="margin-bottom:12px"><button data-a="tab" data-v="review">Review (${due})</button></div>
+  <div data-adslot="big"></div>
   <div class="card"><b>Aktivitas terakhir</b>${S.hist.slice(-5).reverse().map(h => `<div class="item" style="cursor:default"><span>${new Date(h.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}<div class="sm">${h.source === 'review' ? 'Review' : h.mode} · ${E(h.jenis)}</div></span><b>${Math.round(h.benar / h.total * 100)}%</b></div>`).join('') || '<p class="mu">Belum ada latihan.</p>'}</div>
   <div class="card mu">Mode Guest: progres tersimpan di browser ini. Menghapus data situs/browser dapat menghapus progres. Buka Statistik untuk mengekspor cadangan.</div>`;
 }
@@ -284,10 +288,10 @@ function gen(c) {
   return sh(qs.slice(0, n));
 }
 function newRun(qs, mode, src) { return { src: src || 'manual', qs, i: 0, ans: [], mode, t0: Date.now(), fb: null, strokes: [], reveal: false, sid: 'q-' + uid().slice(0, 12), done: false }; }
-// Iklan Monetag: dimuat hanya sekali, saat tombol Mulai (latihan/ujian) diklik.
+// Iklan Monetag (hanya Push Notifications): dimuat sekali, saat tombol Mulai (latihan/ujian) diklik.
 // Atur seberapa sering iklan muncul (ubah dua angka ini):
-const ADS_EVERY = 3;        // iklan dipertimbangkan pada Mulai ke-1, ke-4, ke-7, ... (isi 1 = setiap kali Mulai)
-const ADS_COOLDOWN_MIN = 30; // jeda minimal antar kunjungan beriklan, dalam menit (isi 0 = tanpa jeda)
+const ADS_EVERY = 4;        // Push dipertimbangkan pada Mulai ke-1, ke-5, ke-9, ... (isi 1 = setiap kali Mulai)
+const ADS_COOLDOWN_MIN = 45; // jeda minimal antar kunjungan beriklan, dalam menit (isi 0 = tanpa jeda)
 let adsLoaded = false;
 function adsAllowed() {
   try {
@@ -312,10 +316,59 @@ function loadAds() {
       el.src = src;
       (document.body || document.documentElement).appendChild(el);
     };
-    add('https://n6wxm.com/vignette.min.js', '12477809');            // Vignette
-    add('https://5gvci.com/act/files/tag.min.js?z=12477810', null,   // Push Notifications
+    if (!document.querySelector('script[src*="z=12477810"]'))      // jangan pasang dua kali kalau tag Push sudah ada di <head>
+      add('https://5gvci.com/act/files/tag.min.js?z=12477810', null,   // Push Notifications
         el => { el.async = true; el.setAttribute('data-cfasync', 'false'); });
   } catch (e) { /* abaikan */ }
+}
+// ===== Banner Adsterra (di dalam halaman, tidak mengambang) =====
+const AD_BAR = { key: 'c2b73965746a829263fc0ede8a5c78a6', w: 320, h: 50 };    // atas soal, hanya mode latihan
+const AD_BIG = { key: '8f5469dd604f1442487514f13c6f1524', w: 300, h: 250 };   // beranda & halaman hasil
+const AD_BIG_MAX = 3, AD_BIG_WINDOW = 60000;   // banner besar dimuat maksimal 3x per menit (cegah muat ulang beruntun)
+const adLog = [];
+let adOK = null;
+// Cek sekali: kalau skrip iklan diblokir (AdBlock) atau sedang offline, semua kotak iklan disembunyikan (tidak ada ruang kosong).
+const adProbe = (() => { let p; return () => p || (p = fetch('https://bauval.org/22/' + AD_BIG.key, { mode: 'no-cors', cache: 'no-store' }).then(() => (adOK = true), () => (adOK = false))); })();
+adProbe();
+function adFrame(ad) {
+  const f = document.createElement('iframe');
+  f.width = ad.w; f.height = ad.h; f.title = 'Iklan'; f.setAttribute('scrolling', 'no');
+  f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
+    + '<script>atOptions={"key":"' + ad.key + '","format":"iframe","height":' + ad.h + ',"width":' + ad.w + ',"params":{}};<\/script>'
+    + '<script data-cfasync="false" src="https://bauval.org/22/' + ad.key + '"><\/script></body></html>';
+  return f;
+}
+function adCanBig() {
+  const now = Date.now(); while (adLog.length && now - adLog[0] > AD_BIG_WINDOW) adLog.shift();
+  if (adLog.length >= AD_BIG_MAX) return false; adLog.push(now); return true;
+}
+// Banner kecil 320x50: ada di atas soal selama sesi latihan, dimuat SEKALI per sesi (tidak dimuat ulang tiap soal). Mode ujian: tidak ada.
+function syncBar() {
+  const bar = $('adq'), r = S.Q.run;
+  const on = !!r && !r.done && r.mode === 'latihan' && S.tab === 'quiz';
+  if (on && bar.dataset.sid !== r.sid) {
+    bar.dataset.sid = r.sid; bar.textContent = '';
+    adProbe().then(() => {
+      if (!adOK || bar.dataset.sid !== r.sid) return;
+      bar.innerHTML = '<div class="card adbox" style="padding:8px 12px;margin-bottom:10px"><div class="adl">Iklan</div><div class="adf" style="height:' + AD_BAR.h + 'px"></div></div>';
+      bar.querySelector('.adf').appendChild(adFrame(AD_BAR)); syncBar();
+    });
+  }
+  bar.hidden = !(on && bar.firstChild);
+}
+// Banner besar 300x250: kotak sendiri di beranda (di bawah area Target harian) dan di halaman hasil (di bawah kotak nilai).
+function mountAds() {
+  syncBar();
+  const slots = $('v').querySelectorAll('[data-adslot]'); if (!slots.length) return;
+  adProbe().then(() => {
+    if (!adOK) return;
+    slots.forEach(el => {
+      if (!el.isConnected || el.firstChild || !adCanBig()) return;
+      el.className = 'card adbox';
+      el.innerHTML = '<div class="adl">Iklan</div><div class="adf" style="height:' + AD_BIG.h + 'px"></div>';
+      el.querySelector('.adf').appendChild(adFrame(AD_BIG));
+    });
+  });
 }
 function startQ() {
   const c = S.Q.cfg, qs = gen(c), n = c.n === 'custom' ? +c.custom || 1 : +c.n;
@@ -375,7 +428,7 @@ function questionV() {
 function resultV() {
   const r = S.Q.run, N = r.ans.length, ok = r.ans.filter(a => a.ok).length, bad = N - ok;
   return `<div class="card" style="text-align:center"><div class="num">${Math.round(ok / N * 100)}%</div><div>${ok} benar · ${bad} salah · ${N} soal</div><div class="mu">${r.mode === 'ujian' ? 'Mode ujian' : 'Mode latihan'} · hasil tersimpan</div></div>
-  <div class="row">${bad ? '<button class="p" data-a="qretry">Ulangi yang salah</button>' : ''}<button data-a="qnew">Latihan baru</button><button data-a="home">Beranda</button></div><h3>Pembahasan</h3>` +
+  <div class="row">${bad ? '<button class="p" data-a="qretry">Ulangi yang salah</button>' : ''}<button data-a="qnew">Latihan baru</button><button data-a="home">Beranda</button></div><div data-adslot="big"></div><h3>Pembahasan</h3>` +
   r.ans.map(a => { const w = byId(a.q.id); return `<div class="card"><b class="${a.ok ? '' : 'err'}">${a.ok ? '✓' : '✗'} ${JN[a.q.t]}</b><div class="jp">${E(w.kanji)}</div><div class="sm">${E(lbl(w))} · ${E(w.furi)} · ${E(w.arti)}</div>${a.q.t === 'tulis' ? '' : `<div>Jawaban benar: <b>${E(a.q.ans)}</b></div>${a.ok ? '' : `<div class="err">Jawabanmu: ${E(a.given)}</div>`}`}<div class="sm">${E(w.kalimat)} — ${E(w.artiKalimat)}</div></div>`; }).join('');
 }
 const vQuiz = () => !S.Q.run ? setupV() : S.Q.run.done ? resultV() : questionV();
@@ -645,6 +698,7 @@ function render() {
   if (S.upd) $('v').insertAdjacentHTML('afterbegin', '<div class="card"><b>Versi baru tersedia.</b><div class="row"><button class="p" data-a="reload">Muat ulang sekarang</button></div></div>');
   if (S.offline) $('v').insertAdjacentHTML('afterbegin', '<div class="card mu">Mode offline: memakai materi yang tersimpan. Progres tetap tercatat dan akan disinkronkan saat online.</div>');
   if (S.tab === 'quiz') initCanvas();
+  try { mountAds(); } catch (e) { /* iklan tidak boleh mengganggu aplikasi */ }
 }
 R.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || el.matches('select,input')) return;   // jangan render ulang saat memilih dropdown
