@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id" data-app="1"><head>
-<script src="https://5gvci.com/act/files/tag.min.js?z=12477810" data-cfasync="false" async></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Benkyō shimasho</title>
@@ -288,39 +287,6 @@ function gen(c) {
   return sh(qs.slice(0, n));
 }
 function newRun(qs, mode, src) { return { src: src || 'manual', qs, i: 0, ans: [], mode, t0: Date.now(), fb: null, strokes: [], reveal: false, sid: 'q-' + uid().slice(0, 12), done: false }; }
-// Iklan Monetag (hanya Push Notifications): dimuat sekali, saat tombol Mulai (latihan/ujian) diklik.
-// Atur seberapa sering iklan muncul (ubah dua angka ini):
-const ADS_EVERY = 4;        // Push dipertimbangkan pada Mulai ke-1, ke-5, ke-9, ... (isi 1 = setiap kali Mulai)
-const ADS_COOLDOWN_MIN = 45; // jeda minimal antar kunjungan beriklan, dalam menit (isi 0 = tanpa jeda)
-let adsLoaded = false;
-function adsAllowed() {
-  try {
-    const n = (+localStorage.getItem('ads_n') || 0) + 1;
-    localStorage.setItem('ads_n', n);
-    if ((n - 1) % ADS_EVERY !== 0) return false;
-    const last = +localStorage.getItem('ads_t') || 0;
-    if (ADS_COOLDOWN_MIN && Date.now() - last < ADS_COOLDOWN_MIN * 60000) return false;
-    localStorage.setItem('ads_t', Date.now());
-    return true;
-  } catch (e) { return false; }
-}
-function loadAds() {
-  if (adsLoaded) return;
-  if (!adsAllowed()) return;
-  adsLoaded = true;
-  try {
-    const add = (src, zone, cfg) => {
-      const el = document.createElement('script');
-      if (zone) el.dataset.zone = zone;
-      if (cfg) cfg(el);
-      el.src = src;
-      (document.body || document.documentElement).appendChild(el);
-    };
-    if (!document.querySelector('script[src*="z=12477810"]'))      // jangan pasang dua kali kalau tag Push sudah ada di <head>
-      add('https://5gvci.com/act/files/tag.min.js?z=12477810', null,   // Push Notifications
-        el => { el.async = true; el.setAttribute('data-cfasync', 'false'); });
-  } catch (e) { /* abaikan */ }
-}
 // ===== Banner Adsterra (di dalam halaman, tidak mengambang) =====
 const AD_BAR = { key: 'c2b73965746a829263fc0ede8a5c78a6', w: 320, h: 50 };    // atas soal, hanya mode latihan
 const AD_BIG = { key: '8f5469dd604f1442487514f13c6f1524', w: 300, h: 250 };   // beranda & halaman hasil
@@ -375,7 +341,6 @@ function startQ() {
   if (!qs.length) { S.Q.msg = 'Tidak ada soal valid untuk pengaturan ini. Ubah buku, bab, kategori, atau jenis latihan.'; return; }
   S.Q.msg = !c.per && qs.length < n ? 'Hanya ' + qs.length + ' soal valid yang tersedia.' : '';
   S.Q.run = newRun(qs, c.mode);
-  loadAds();
 }
 function retryQ() { const r = S.Q.run; S.Q.run = newRun(sh(r.ans.filter(a => !a.ok).map(a => ({ ...a.q, o: a.q.o ? sh(a.q.o) : undefined }))), r.mode, r.src); S.Q.msg = ''; }
 function record(q, ok) {
