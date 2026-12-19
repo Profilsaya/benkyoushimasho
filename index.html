@@ -254,7 +254,6 @@ function vHome() {
   <div class="card"><b>Target harian</b><div class="row" style="align-items:center"><span>${done} / ${S.target} aktivitas hari ini</span><span style="flex:0 0 auto"><button data-a="tg" data-v="-5">−</button> <button data-a="tg" data-v="5">+</button></span></div>${bar(0, pct)}</div>
   <div class="row"><button class="p" data-a="tab" data-v="card">Mulai belajar</button><button class="p" data-a="tab" data-v="quiz">Mulai latihan</button></div>
   <div class="row" style="margin-bottom:12px"><button data-a="tab" data-v="review">Review (${due})</button><button data-a="jftopen">Latihan Soal JFT</button></div>
-  <div data-adslot="big"></div>
   <div class="card"><b>Aktivitas terakhir</b>${S.hist.slice(-5).reverse().map(h => `<div class="item" style="cursor:default"><span>${new Date(h.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}<div class="sm">${h.source === 'review' ? 'Review' : h.mode} · ${E(h.jenis)}</div></span><b>${Math.round(h.benar / h.total * 100)}%</b></div>`).join('') || '<p class="mu">Belum ada latihan.</p>'}</div>
   <div class="card mu">Mode Guest: progres tersimpan di browser ini. Menghapus data situs/browser dapat menghapus progres. Buka Statistik untuk mengekspor cadangan.</div>`;
 }
@@ -326,7 +325,32 @@ function gen(c) {
   return sh(qs.slice(0, n));
 }
 function newRun(qs, mode, src) { return { src: src || 'manual', qs, i: 0, ans: [], mode, t0: Date.now(), fb: null, strokes: [], reveal: false, sid: 'q-' + uid().slice(0, 12), done: false }; }
-// ===== Banner Adsterra (di dalam halaman, tidak mengambang) =====
+// ===== Iklan link langsung (Direct Link): dibuka di tab baru saat tombol tertentu ditekan =====
+// Tempel link Direct Link Adsterra Anda di AD_LINK (harus diawali https://). Jika kosong, tidak ada iklan yang dibuka.
+const AD_LINK = '';
+const AD_GAP_MS = 1500;   // jarak minimal antar pembukaan (mencegah dobel dari satu klik)
+let adLast = 0;
+function adOpen() {
+  if (!/^https:\/\//.test(AD_LINK) || Date.now() - adLast < AD_GAP_MS) return false;
+  adLast = Date.now();
+  try { const a = document.createElement('a'); a.href = AD_LINK; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); return true; } catch (e) { return false; }
+}
+// Tombol yang memicu iklan (dipanggil langsung di dalam klik pengguna agar tidak diblokir browser):
+// buka Latihan Soal JFT, Mulai (latihan & ujian JFT), klik apa pun setelah latihan selesai, dan Tutup setelah ujian JFT selesai.
+function adGate(a) {
+  if (a === 'jftopen' || a === 'qstart' || a === 'jftstart') return adOpen();
+  if (a === 'jftxclose' && S.X && S.X.mode === 'result') return adOpen();
+  const r = S.Q.run;
+  if (r && r.done && S.tab === 'quiz' && !S.J.open && !r.adShown && ['qretry', 'qnew', 'home', 'tab'].includes(a)) { r.adShown = true; return adOpen(); }
+  return false;
+}
+// Untuk ujian JFT: jika tab iklan terbuka, timer baru dimulai setelah pengguna kembali ke tab ini.
+const adReturn = () => new Promise(res => setTimeout(() => {
+  if (!document.hidden) return res();
+  const h = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', h); res(); } };
+  document.addEventListener('visibilitychange', h);
+}, 500));
+// ===== Banner Adsterra (tidak dipakai lagi; dibiarkan agar mudah diaktifkan kembali) =====
 const AD_BAR = { key: 'c2b73965746a829263fc0ede8a5c78a6', w: 320, h: 50 };    // atas soal, hanya mode latihan
 const AD_BIG = { key: '8f5469dd604f1442487514f13c6f1524', w: 300, h: 250 };   // beranda & halaman hasil
 const AD_BIG_MAX = 3, AD_BIG_WINDOW = 60000;   // banner besar dimuat maksimal 3x per menit (cegah muat ulang beruntun)
@@ -334,7 +358,6 @@ const adLog = [];
 let adOK = null;
 // Cek sekali: kalau skrip iklan diblokir (AdBlock) atau sedang offline, semua kotak iklan disembunyikan (tidak ada ruang kosong).
 const adProbe = (() => { let p; return () => p || (p = fetch('https://bauval.org/22/' + AD_BIG.key, { mode: 'no-cors', cache: 'no-store' }).then(() => (adOK = true), () => (adOK = false))); })();
-adProbe();
 function adFrame(ad) {
   const f = document.createElement('iframe');
   f.width = ad.w; f.height = ad.h; f.title = 'Iklan'; f.setAttribute('scrolling', 'no');
@@ -350,7 +373,7 @@ function adCanBig() {
 // Banner kecil 320x50: ada di atas soal selama sesi latihan, dimuat SEKALI per sesi (tidak dimuat ulang tiap soal). Mode ujian: tidak ada.
 function syncBar() {
   const bar = $('adq'), r = S.Q.run;
-  const on = !!r && !r.done && r.mode === 'latihan' && S.tab === 'quiz';
+  const on = false;   // banner latihan dimatikan: iklan kini lewat link langsung (lihat AD_LINK)
   if (on && bar.dataset.sid !== r.sid) {
     bar.dataset.sid = r.sid; bar.textContent = '';
     adProbe().then(() => {
@@ -432,7 +455,7 @@ function questionV() {
 function resultV() {
   const r = S.Q.run, N = r.ans.length, ok = r.ans.filter(a => a.ok).length, bad = N - ok;
   return `<div class="card" style="text-align:center"><div class="num">${Math.round(ok / N * 100)}%</div><div>${ok} benar · ${bad} salah · ${N} soal</div><div class="mu">${r.mode === 'ujian' ? 'Mode ujian' : 'Mode latihan'} · hasil tersimpan</div></div>
-  <div class="row">${bad ? '<button class="p" data-a="qretry">Ulangi yang salah</button>' : ''}<button data-a="qnew">Latihan baru</button><button data-a="home">Beranda</button></div><div data-adslot="big"></div><h3>Pembahasan</h3>` +
+  <div class="row">${bad ? '<button class="p" data-a="qretry">Ulangi yang salah</button>' : ''}<button data-a="qnew">Latihan baru</button><button data-a="home">Beranda</button></div><h3>Pembahasan</h3>` +
   r.ans.map(a => { const w = byId(a.q.id); return `<div class="card"><b class="${a.ok ? '' : 'err'}">${a.ok ? '✓' : '✗'} ${JN[a.q.t]}</b><div class="jp">${E(w.kanji)}</div><div class="sm">${E(lbl(w))} · ${E(w.furi)} · ${E(w.arti)}</div>${a.q.t === 'tulis' ? '' : `<div>Jawaban benar: <b>${E(a.q.ans)}</b></div>${a.ok ? '' : `<div class="err">Jawabanmu: ${E(a.given)}</div>`}`}<div class="sm">${E(w.kalimat)} — ${E(w.artiKalimat)}</div></div>`; }).join('');
 }
 const vQuiz = () => S.J.open ? vJft() : !S.Q.run ? jftEntry() + setupV() : S.Q.run.done ? resultV() : questionV();
@@ -723,7 +746,7 @@ function vJft() {
     : `<div class="card" style="padding:4px 14px">${J.groups.map(x => `<div class="item" data-a="jftpick" data-v="${E(x.id)}"><div><b>${E(x.name)}</b><div class="sm">${x.total} soal · ${x.sections.map(s => E(s.cat) + ' ' + s.count).join(' · ')}</div></div><span class="tag">Pilih</span></div>`).join('')}</div>`;
   return `<button data-a="jftback" style="margin-bottom:12px">‹ Latihan</button><div class="card"><b style="font-size:18px">Latihan Soal JFT</b><div class="mu">Pilih kelompok soal untuk memulai simulasi ujian.</div></div>` + (J.pending ? `<div class="card"><b>Ujian belum selesai</b><div class="mu">${E(J.pending.name || 'Ujian JFT')} masih berjalan. Waktu terus berjalan di server.</div><div class="row"><button class="p" data-a="jftresumebtn">Lanjutkan ujian</button></div></div>` : '') + body;
 }
-async function jftAct(a, v) {
+async function jftAct(a, v, adTab) {
   const J = S.J;
   if (a.startsWith('jftx')) return jftxAct(a, v);   // aksi di dalam layar ujian
   if (a === 'jftopen') { S.tab = 'quiz'; $('m').innerHTML = ''; J.open = true; J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); if (!J.groups) await jftLoadGroups(); }
@@ -731,7 +754,7 @@ async function jftAct(a, v) {
   else if (a === 'jftreload') await jftLoadGroups();
   else if (a === 'jftpick') { J.gid = v; J.view = 'prep'; J.msg = ''; render(); window.scrollTo(0, 0); }
   else if (a === 'jftlist') { J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); }
-  else if (a === 'jftstart') await jftBegin();
+  else if (a === 'jftstart') await jftBegin(adTab);
   else if (a === 'jftresumebtn') { J.pending = null; await jftResume(true); }
 }
 // ====== LATIHAN SOAL JFT (Tahap 4b/4c: layar ujian, hasil, review) ======
@@ -841,6 +864,16 @@ async function jftLoadAudio(id, box, play) {
   const au = box.querySelector('audio'); if (au.getAttribute('src') !== X.blobs[id]) au.src = X.blobs[id];
   jftAudUI(box); if (play) jftPlayAudio(id);
 }
+// Muat SEMUA audio kelompok satu per satu di latar belakang sejak ujian dibuka, agar sesi Listening langsung siap diputar.
+async function jftPreloadAll() {
+  const X = S.X; if (!X || X.preloading) return; X.preloading = true;
+  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { /* abaikan */ }   // hemat data: dimuat saat dibutuhkan saja
+  await jftSleep(1500);
+  for (const id of X.audioIds || []) {
+    if (S.X !== X || X.mode !== 'exam') break;
+    if (!X.blobs[id]) { try { await jftFetchBlob(id); } catch (e) { await jftSleep(2000); } }   // gagal: dicoba lagi saat halamannya dibuka
+  }
+}
 function jftPrefetch() {
   const X = S.X; if (!X || X.mode !== 'exam') return; const nx = X.pages[X.pi + 1]; if (!nx) return;
   (nx.media || []).concat(...nx.questions.map(q => q.media || [])).filter(m => m.kind === 'audio').forEach(m => jftFetchBlob(m.id).catch(() => {}));
@@ -948,8 +981,7 @@ async function jftFinishTest() {
 // ---- hasil ----
 function jftResultHTML(sum) {
   const row = c => `<tr><td>${E(c.cat)}</td><td>${c.total}</td><td>${c.correct}</td><td>${c.wrong}</td><td>${c.empty}</td><td><b>${c.score}%</b></td></tr>`;
-  return `<div class="jx-res"><div class="jx-wrap"><div class="card" style="text-align:center"><div class="mu">Hasil ujian · ${E(sum.group)}</div><div class="jx-score">${sum.score}%</div><div class="mu">${sum.correct} benar dari ${sum.total} soal</div>${sum.reason === 'timeout' ? '<div class="sm" style="margin-top:6px">Waktu habis, ujian diselesaikan otomatis.</div>' : ''}</div>
-  <div class="grid"><div class="card"><div class="num" style="color:var(--ok)">${sum.correct}</div><div class="mu">Benar</div></div><div class="card"><div class="num" style="color:var(--no)">${sum.wrong}</div><div class="mu">Salah</div></div><div class="card" style="grid-column:1/-1"><div class="num">${sum.empty}</div><div class="mu">Kosong (dihitung salah)</div></div></div>
+  return `<div class="jx-res"><div class="jx-wrap"><div class="card" style="text-align:center"><div class="mu">Hasil ujian · ${E(sum.group)}</div><div class="jx-score">${sum.score}%</div><div class="mu">${sum.correct} benar · ${sum.wrong} salah · ${sum.empty} kosong dari ${sum.total} soal</div>${sum.reason === 'timeout' ? '<div class="sm" style="margin-top:6px">Waktu habis, ujian diselesaikan otomatis.</div>' : ''}</div>
   <div class="card"><b>Rincian kategori</b><table class="jx-tbl"><thead><tr><th>Kategori</th><th>Total</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th></tr></thead><tbody>${(sum.categories || []).map(row).join('')}</tbody></table></div>
   <div id="jx-rmsg" class="sm" style="color:var(--no);margin-bottom:8px"></div>
   <button class="p" style="width:100%;margin-bottom:10px" data-a="jftxreview">Lihat review jawaban</button><button style="width:100%" data-a="jftxclose">Tutup</button></div></div>`;
@@ -967,7 +999,7 @@ function jftReviewQ(q, med) {
   return `<section class="jx-rq"><div class="jx-qno">Soal ${E(q.no)} <span class="jx-badge ${st}">${lab}</span></div>${jftLines(q.lines)}${med(q.media)}` +
     q.options.map((o, i) => {
       if (!o.length) return '';
-      const isK = i === q.key, isG = i === q.given, tg = [isG ? 'Jawaban Anda' : '', isK ? 'Kunci jawaban' : ''].filter(Boolean).join(' · ');
+      const isK = i === q.key, isG = i === q.given, tg = st === 'ok' ? [isG ? 'Jawaban Anda' : '', isK ? 'Kunci jawaban' : ''].filter(Boolean).join(' · ') : '';
       return `<div class="jx-ro ${isK ? 'ok' : isG ? 'bad' : ''}"><span class="jx-let">${'ABCD'[i]}</span><span class="jx-ot">${jftSegs(o)}${tg ? `<span class="jx-tg">${tg}</span>` : ''}</span></div>`;
     }).join('') + (st === 'empty' ? '<div class="sm" style="margin-top:8px">Tidak dijawab.</div>' : '') + '</section>';
 }
@@ -1006,14 +1038,15 @@ async function jftClose() {
 function jftOpenExam(st, att) {
   jftTimers(); S.J.pending = null;
   const X = S.X = { att, st, pages: st.content.pages, pi: 0, answers: { ...st.answers }, flags: [...st.flags], audio: { ...st.audio }, max: st.audioMax, off: st.serverNow - Date.now(), endsAt: st.endsAt,
-    pend: { answers: {}, flags: {}, audio: {} }, saving: false, mode: 'exam', panel: false, timeUp: false, name: st.group.name, blobs: {}, blobP: {} };
+    pend: { answers: {}, flags: {}, audio: {} }, saving: false, mode: 'exam', panel: false, timeUp: false, name: st.group.name, blobs: {}, blobP: {}, audioIds: st.audioIds || [] };
   jftMount(); jftDrawAll();
-  X.tick = setInterval(jftTick, 500); X.auto = setInterval(jftFlush, 15000); jftTick();
+  X.tick = setInterval(jftTick, 500); X.auto = setInterval(jftFlush, 15000); jftTick(); jftPreloadAll();
 }
-async function jftBegin() {
+async function jftBegin(adTab) {
   const J = S.J, g = jftGroup(); if (!g || J.starting) return;
   J.starting = true; J.msg = ''; render();
   try {
+    if (adTab) await adReturn();   // tab iklan terbuka: tunggu pengguna kembali sebelum timer 60 menit dimulai
     const st = await apiRaw('jftStart', { groupId: g.id, userToken: S.auth?.token || '' });
     const att = { id: st.attempt.id, secret: st.attempt.secret, gid: g.id, name: g.name };
     await kvSet('jftAtt', att); jftFlag(true); J.starting = false; jftOpenExam(st, att);
@@ -1095,7 +1128,8 @@ R.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || el.matches('select,input')) return;   // jangan render ulang saat memilih dropdown
   if (el.classList.contains('modal') && e.target !== el) return;   // klik di dalam kotak tidak menutup
   const a = el.dataset.a, v = el.dataset.v, F = S.F;
-  if (a.startsWith('jft')) { await jftAct(a, v); return; }   // Latihan Soal JFT (ditangani di blok JFT)
+  const adTab = adGate(a);   // iklan link langsung di tab baru (harus dipanggil sebelum await apa pun)
+  if (a.startsWith('jft')) { await jftAct(a, v, adTab); return; }   // Latihan Soal JFT (ditangani di blok JFT)
   if (a === 'tab') { $('m').innerHTML = ''; S.J.open = false; S.tab = v; S.shown = 80; if ((v === 'review' || v === 'stat') && !allReady()) { S.loading = true; render(); try { await loadAll(); } catch (x) { S.err = x.message; } S.loading = false; } if (v === 'card') buildDeck(); }
   else if (a === 'book') { S.sel = S.sel.includes(v) ? S.sel.filter(x => x !== v) : S.sel.concat(v); if (!S.sel.length) S.sel = [v]; kvSet('sel', S.sel); S.bab = ''; S.cats = []; if (!S.sel.every(ready)) { S.busy = true; render(); try { await loadWords(); } catch (x) { S.err = x.message; } S.busy = false; } if (S.tab === 'card') buildDeck(); }
   else if (a === 'more') S.shown += 80;
