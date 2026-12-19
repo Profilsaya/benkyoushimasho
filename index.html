@@ -51,7 +51,36 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke
 .mrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px;height:auto;line-height:1.4}.mrow svg{width:26px;height:26px;stroke:var(--pr)}
 #adq{max-width:760px;margin:0 auto;padding:0 16px}
 .adbox{text-align:center}.adbox .adl{font-size:11px;letter-spacing:.05em;color:var(--mu);margin-bottom:6px}
-.adbox .adf{display:flex;justify-content:center;max-width:100%;overflow:hidden}.adbox iframe{border:0;display:block;max-width:100%}`;
+.adbox .adf{display:flex;justify-content:center;max-width:100%;overflow:hidden}.adbox iframe{border:0;display:block;max-width:100%}
+#jftx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--bg);color:var(--tx)}
+.jx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);border-bottom:1px solid var(--bd)}
+.jx-meta{min-width:0;flex:1;line-height:1.3}.jx-meta b{display:block;font-size:15px}.jx-meta span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jx-time{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;line-height:1.2}.jx-time small{font-size:11px;color:var(--mu)}.jx-time b{font-size:20px}.jx-time.warn b{color:var(--no)}
+.jx-fin{flex:0 0 auto;min-height:40px;padding:0 12px;font-size:13px;font-weight:700;background:var(--pr2);color:var(--pr);border:1px solid var(--pr)}
+.jx-tb{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;font-size:13px;background:var(--pr2);color:var(--pr);font-weight:600}.jx-sv{font-weight:400;color:var(--mu)}
+.jx-body{position:relative;flex:1;min-height:0;display:flex}
+#jx-main{flex:1;overflow:auto;padding:14px 12px 28px;-webkit-overflow-scrolling:touch}
+.jx-wrap{max-width:760px;margin:0 auto}.jx-ln{line-height:1.9;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}.jx-gap{height:10px}.jx-story{margin-bottom:8px}
+.jx-b{font-weight:800}.jx-u{text-decoration:underline;text-underline-offset:4px}.jx-i{font-style:italic}.jx-qno{font-weight:800;color:var(--pr);margin-bottom:6px}
+.jx-img{display:block;max-width:100%;max-height:min(55vh,520px);margin:10px auto;object-fit:contain;border-radius:10px}.jx-imgerr{margin:10px 0;padding:12px;border:1px dashed var(--no);border-radius:10px;color:var(--no);font-size:14px}
+.jx-au{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);margin:10px 0}.jx-play{min-width:128px}
+.jx-apg{flex:1;min-width:70px;height:6px;border-radius:6px;background:var(--bd);overflow:hidden}.jx-apg i{display:block;height:100%;width:0;background:var(--pr)}
+.jx-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;margin:10px 0 0;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);min-height:54px;font-size:18px;line-height:1.6}
+.jx-opt.sel{border-color:var(--pr);background:var(--pr2)}.jx-let{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--bg);border:1px solid var(--bd)}
+.jx-opt.sel .jx-let{background:var(--pr);color:var(--onp);border-color:var(--pr)}.jx-ot{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.jx-f{display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd)}.jx-sp{flex:1}
+.jx-ic{width:48px;padding:0;display:grid;place-items:center}.jx-ic.on{background:var(--pr2);border-color:var(--pr);color:var(--pr)}.jx-f button:disabled{opacity:.45}
+.jx-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:5}
+.jx-panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,88vw);display:flex;background:var(--card);border-right:1px solid var(--bd);z-index:6;box-shadow:6px 0 24px rgba(0,0,0,.25)}
+.jx-rail{width:74px;border-right:1px solid var(--bd);padding:10px 4px;overflow:auto;text-align:center}.jx-r{margin-bottom:16px;font-size:11px;color:var(--mu)}.jx-r.cur{color:var(--tx);font-weight:800}.jx-r.lock{opacity:.6}
+.jx-rb{position:relative;width:8px;height:70px;border-radius:6px;background:var(--bd);margin:6px auto;overflow:hidden}.jx-rb i{position:absolute;bottom:0;left:0;right:0;background:var(--ok)}
+.jx-nums{flex:1;overflow:auto;padding:10px}.jx-n{position:relative;display:block;width:100%;min-height:40px;margin:0 0 8px;padding:0 24px;border:0;border-radius:9px;font-weight:800;color:#fff;background:#6b7280}
+.jx-n.part{background:linear-gradient(90deg,var(--ok) 50%,#6b7280 50%)}.jx-n.done{background:var(--ok)}.jx-n.cur{box-shadow:0 0 0 3px var(--pr)}
+.jx-fl{position:absolute;top:2px;right:6px;font-style:normal;font-size:13px;color:#ffd43b}.jx-arw{position:absolute;right:6px;bottom:3px;font-size:11px}
+.jx-dim{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.jx-box{background:var(--card);border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:90%;overflow:auto}.jx-box p{margin:10px 0}
+.jx-res{flex:1;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 12px 28px}.jx-score{font-size:56px;font-weight:800;line-height:1.15}
+.jx-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin-top:8px}.jx-tbl th,.jx-tbl td{padding:8px 3px;border-bottom:1px solid var(--bd);text-align:center;overflow-wrap:anywhere}.jx-tbl th:first-child,.jx-tbl td:first-child{text-align:left;width:34%}`;
 const host = document.getElementById('app-host'), R = host.attachShadow({ mode: 'open' });
 R.innerHTML = `<style>${CSS}</style><div id="shell"><header id="hd">Ayo Benkyō</header><div id="adq" hidden></div><main id="v"></main><nav id="nav"></nav><div id="m"></div><div id="pw"></div></div>`;
 const $ = id => R.getElementById(id);
@@ -654,7 +683,7 @@ const lbl = w => bl(w.book) + ' · ' + w.bab + (w.src === 'kj' ? ' · Kanji' : '
 const titleCase = t => t.trim().replace(/\s+/g, ' ').toLowerCase().replace(/(^|[ '\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());   // budi santoso -> Budi Santoso
 const srcUI = () => `<div class="chips">${[['all', 'Semua'], ['bk', 'Kotoba'], ['kj', 'Kanji']].map(([k, l]) => `<button class="${S.src === k ? 'on' : ''}" data-a="src" data-v="${k}">${l}</button>`).join('')}</div>`;
 // ====== LATIHAN SOAL JFT (Tahap 4a: menu, daftar kelompok, halaman persiapan) ======
-Object.assign(S, { J: { open: false, view: 'list', groups: null, loading: false, err: '', gid: '', msg: '' } });
+Object.assign(S, { X: null, J: { open: false, view: 'list', groups: null, loading: false, err: '', gid: '', msg: '', starting: false } });
 const jftEntry = () => `<div class="card"><b>Latihan Soal JFT</b><div class="mu">Simulasi ujian JFT-Basic A2: timer 60 menit, sesi berurutan, dan review jawaban.</div><div class="row"><button class="p" data-a="jftopen">Buka Latihan Soal JFT</button></div></div>`;
 const jftGroup = () => (S.J.groups || []).find(g => g.id === S.J.gid);
 async function jftLoadGroups() {
@@ -676,7 +705,7 @@ function vJft() {
     <div class="card"><b>Sebelum mulai</b><ul class="mu" style="padding-left:20px;margin:8px 0 0">${rules.map(r => `<li>${E(r)}</li>`).join('')}</ul></div>
     ${S.auth ? '' : '<div class="card mu">Mode Guest: hasil ujian tidak masuk riwayat. Masuk di Setelan agar hasil tersimpan.</div>'}
     ${J.msg ? `<div class="card err">${E(J.msg)}</div>` : ''}
-    <button class="p" style="width:100%" data-a="jftstart">Mulai</button>`;
+    <button class="p" style="width:100%" data-a="jftstart" ${J.starting ? 'disabled' : ''}>${J.starting ? 'Memulai…' : 'Mulai'}</button>`;
   }
   const body = J.loading ? skRows(4)
     : J.err ? `<div class="card err">${E(J.err)}<div class="row"><button data-a="jftreload">Coba lagi</button></div></div>`
@@ -686,13 +715,272 @@ function vJft() {
 }
 async function jftAct(a, v) {
   const J = S.J;
+  if (a.startsWith('jftx')) return jftxAct(a, v);   // aksi di dalam layar ujian
   if (a === 'jftopen') { S.tab = 'quiz'; $('m').innerHTML = ''; J.open = true; J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); if (!J.groups) await jftLoadGroups(); }
   else if (a === 'jftback') { J.open = false; render(); window.scrollTo(0, 0); }
   else if (a === 'jftreload') await jftLoadGroups();
   else if (a === 'jftpick') { J.gid = v; J.view = 'prep'; J.msg = ''; render(); window.scrollTo(0, 0); }
   else if (a === 'jftlist') { J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); }
-  else if (a === 'jftstart') { J.msg = 'Layar ujian dipasang di Tahap 4b. Timer belum dimulai.'; render(); }
+  else if (a === 'jftstart') await jftBegin();
 }
+// ====== LATIHAN SOAL JFT (Tahap 4b: layar ujian) ======
+// Layar ujian adalah lapisan terpisah (#jftx) di atas aplikasi, tidak ikut render() agar audio/timer tidak terganggu.
+const JFT_SHORT = { script: 'Script', conv: 'Conversation', listen: 'Listening', read: 'Reading' };
+const jftImgUrl = id => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1600';
+const jftAudUrl = id => 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id);
+const jftSleep = ms => new Promise(r => setTimeout(r, ms));
+const JFT_ICO = {
+  clock: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5 3h2v18H5zM8 4h11l-2.5 4L19 12H8z"/></svg>'
+};
+// ---- teks Jepang berformat (bold/underline) dan media ----
+function jftSegs(segs) {
+  return (segs || []).map(s => s.t === '\n' ? '<br>' : `<span${(s.b || s.u || s.i) ? ' class="' + [s.b ? 'jx-b' : '', s.u ? 'jx-u' : '', s.i ? 'jx-i' : ''].filter(Boolean).join(' ') + '"' : ''}>${E(s.t)}</span>`).join('');
+}
+const jftLines = ls => (ls || []).map(l => l.length ? `<div class="jx-ln">${jftSegs(l)}</div>` : '<div class="jx-gap"></div>').join('');
+const jftAudioHTML = id => `<div class="jx-au" data-aid="${E(id)}"><button class="p jx-play" data-a="jftxplay" data-v="${E(id)}">▶ Putar</button><div class="jx-apg"><i></i></div><span class="sm jx-acnt"></span><audio preload="auto" data-aid="${E(id)}" src="${jftAudUrl(id)}"></audio></div>`;
+const jftImgHTML = (id, bust) => `<img class="jx-img" loading="lazy" decoding="async" alt="Gambar soal" data-iid="${E(id)}" src="${jftImgUrl(id)}${bust ? '&r=' + Date.now() : ''}">`;
+function jftMedia(list) {
+  return (list || []).map(m => m.kind === 'audio' ? jftAudioHTML(m.id) : m.kind === 'image' ? jftImgHTML(m.id) : '<div class="mu">Media tidak dapat ditampilkan.</div>').join('');
+}
+function jftPageHTML(pg) {
+  const X = S.X, seen = new Set(), med = l => jftMedia((l || []).filter(m => m.kind !== 'audio' || (!seen.has(m.id) && seen.add(m.id))));
+  const shared = (pg.story && pg.story.length ? `<div class="jx-story">${jftLines(pg.story)}</div>` : '') + med(pg.media);
+  const many = pg.questions.length > 1 || !!(pg.story && pg.story.length);
+  return '<div class="jx-wrap">' + (shared ? `<div class="card jx-shared">${shared}</div>` : '') + pg.questions.map(q =>
+    `<section class="card jx-q" data-q="${E(q.qid)}">${many ? `<div class="jx-qno">Soal ${E(q.no)}</div>` : ''}${jftLines(q.lines)}${med(q.media)}` +
+    q.options.map((o, i) => o.length ? `<button class="jx-opt${X.answers[q.qid] === i ? ' sel' : ''}" data-a="jftxans" data-v="${E(q.qid)}|${i}"><span class="jx-let">${'ABCD'[i]}</span><span class="jx-ot">${jftSegs(o)}</span></button>` : '').join('') + '</section>').join('') + '</div>';
+}
+// ---- hitungan ----
+const jftIsLast = () => { const st = S.X.st; return st.sections[st.sections.length - 1].key === st.current; };
+const jftPageAnswered = p => p.questions.filter(q => typeof S.X.answers[q.qid] === 'number').length;
+const jftSecAnswered = () => S.X.pages.reduce((n, p) => n + jftPageAnswered(p), 0);
+const jftSecTotal = () => S.X.pages.reduce((n, p) => n + p.questions.length, 0);
+function jftCounts() {
+  const st = S.X.st; let tot = 0, ans = 0, done = 0;
+  st.sections.forEach(s => { tot += s.count; ans += s.key === st.current ? jftSecAnswered() : s.answered; if (s.state === 'locked') done++; });
+  return { tot, ans, done, n: st.sections.length, cur: jftSecAnswered(), curN: jftSecTotal() };
+}
+// ---- kerangka layar ujian ----
+function jftOverlay() {
+  const old = $('jftx'); if (old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'jftx';
+  R.appendChild(ov); $('shell').style.display = 'none';
+  ['playing', 'pause', 'ended', 'timeupdate', 'error'].forEach(t => ov.addEventListener(t, jftMediaEv, true));   // event media tidak menggelembung
+  return ov;
+}
+function jftMount() {
+  jftOverlay().innerHTML = `<header class="jx-h"><div class="jx-meta"><b id="jx-q"></b><span id="jx-sec"></span></div>
+    <div class="jx-time" id="jx-time"><small>Time Remaining</small><b id="jx-t">--:--:--</b></div><button class="jx-fin" id="jx-fin" data-a="jftxfin">Finish Section</button></header>
+    <div class="jx-tb"><span id="jx-grp"></span><span id="jx-save" class="jx-sv"></span></div>
+    <div class="jx-body"><main id="jx-main"></main><div id="jx-panel"></div></div>
+    <footer class="jx-f"><button class="jx-ic" data-a="jftxgrid" aria-label="Daftar soal">${JFT_ICO.grid}</button><button class="jx-ic" id="jx-flag" data-a="jftxflag" aria-label="Tandai soal">${JFT_ICO.flag}</button><span class="jx-sp"></span>
+    <button id="jx-prev" data-a="jftxprev">‹ Back</button><button class="p" id="jx-next" data-a="jftxnext">Next ›</button></footer><div id="jx-dlg"></div>`;
+}
+function jftHead() {
+  const X = S.X, pg = X.pages[X.pi], sec = X.st.sections.find(s => s.key === X.st.current);
+  $('jx-q').textContent = 'Soal ' + pg.label;
+  $('jx-sec').textContent = sec.cat + ' · ' + (X.pi + 1) + '/' + X.pages.length;
+  $('jx-fin').textContent = jftIsLast() ? 'Finish Test' : 'Finish Section';
+  $('jx-prev').disabled = X.pi === 0;
+  $('jx-flag').classList.toggle('on', X.flags.includes(pg.pid));
+}
+function jftStopAudio() { const ov = $('jftx'); if (ov) ov.querySelectorAll('audio').forEach(a => { a.pause(); a.removeAttribute('src'); a.load(); }); }
+function jftDrawAll() {
+  const X = S.X, m = $('jx-main'); jftStopAudio();
+  $('jx-grp').textContent = 'Ujian: ' + X.name; jftHead();
+  m.innerHTML = jftPageHTML(X.pages[X.pi]); m.scrollTop = 0;
+  m.querySelectorAll('.jx-au').forEach(jftAudUI);
+  $('jx-panel').innerHTML = X.panel ? jftPanelHTML() : '';
+}
+function jftPanelHTML() {
+  const X = S.X, st = X.st;
+  const rail = st.sections.map(s => { const a = s.key === st.current ? jftSecAnswered() : s.answered, pct = s.count ? Math.round(a / s.count * 100) : 0;
+    return `<div class="jx-r${s.key === st.current ? ' cur' : ''}${s.state === 'locked' ? ' lock' : ''}"><div>${E(JFT_SHORT[s.key] || s.cat)}</div><div class="jx-rb"><i style="height:${pct}%"></i></div><div>${s.state === 'locked' ? '🔒' : a + '/' + s.count}</div></div>`; }).join('');
+  const nums = X.pages.map((p, i) => { const n = p.questions.length, a = jftPageAnswered(p), c = a === 0 ? 'none' : a < n ? 'part' : 'done';
+    return `<button class="jx-n ${c}${i === X.pi ? ' cur' : ''}" data-a="jftxgo" data-v="${i}">${E(p.label)}${X.flags.includes(p.pid) ? '<i class="jx-fl">⚑</i>' : ''}${i === X.pi ? '<b class="jx-arw">◀</b>' : ''}</button>`; }).join('');
+  return `<div class="jx-bg" data-a="jftxgridx"></div><aside class="jx-panel"><div class="jx-rail">${rail}</div><div class="jx-nums">${nums}</div></aside>`;
+}
+const jftDlg = html => { const d = $('jx-dlg'); if (d) d.innerHTML = html ? `<div class="jx-dim"><div class="jx-box">${html}</div></div>` : ''; };
+const jftInd = t => { const e = $('jx-save'); if (e) e.textContent = t; };
+// ---- audio: batas 2 kali per file (hitungan disimpan di server), tanpa tombol unduh ----
+function jftAudUI(box) {
+  const X = S.X, id = box.dataset.aid, au = box.querySelector('audio'), btn = box.querySelector('.jx-play'), cnt = box.querySelector('.jx-acnt'), left = Math.max(0, X.max - (X.audio[id] || 0));
+  if (box.dataset.err) { btn.textContent = '↻ Muat ulang'; btn.disabled = false; cnt.textContent = 'Audio gagal dimuat'; return; }
+  const mid = au.currentTime > 0.3 && !au.ended;
+  if (!au.paused) { btn.textContent = '❚❚ Jeda'; btn.disabled = false; }
+  else if (mid) { btn.textContent = '▶ Lanjut'; btn.disabled = false; }
+  else if (left > 0) { btn.textContent = '▶ Putar'; btn.disabled = false; }
+  else { btn.textContent = 'Audio selesai'; btn.disabled = true; }
+  cnt.textContent = 'Sisa putaran: ' + left;
+}
+function jftPlayAudio(id) {
+  const X = S.X, box = $('jx-main').querySelector(`.jx-au[data-aid="${id}"]`); if (!box) return;
+  const au = box.querySelector('audio');
+  if (box.dataset.err) { delete box.dataset.err; au.load(); jftAudUI(box); return; }
+  if (!au.paused) { au.pause(); return; }
+  const fresh = au.currentTime < 0.3 || au.ended;
+  if (fresh && (X.audio[id] || 0) >= X.max) return;
+  if (fresh) { try { au.currentTime = 0; } catch (e) { /* abaikan */ } au._fresh = true; const b = box.querySelector('.jx-apg i'); if (b) b.style.width = '0%'; }
+  const pr = au.play(); if (pr && pr.catch) pr.catch(() => { au._fresh = false; box.dataset.err = '1'; jftAudUI(box); });
+}
+function jftMediaEv(e) {
+  const t = e.target, X = S.X; if (!X || X.mode !== 'exam') return;
+  if (t.tagName === 'AUDIO') {
+    const id = t.dataset.aid, box = t.parentNode;
+    if (e.type === 'timeupdate') { const b = box.querySelector('.jx-apg i'); if (b && t.duration) b.style.width = Math.min(100, t.currentTime / t.duration * 100) + '%'; return; }
+    if (e.type === 'playing' && t._fresh) { t._fresh = false; const u = (X.audio[id] || 0) + 1; X.audio[id] = u; X.pend.audio[id] = u; jftFlush(); }   // dihitung saat benar-benar mulai terdengar
+    if (e.type === 'error' && t.getAttribute('src')) { t._fresh = false; box.dataset.err = '1'; }
+    jftAudUI(box);
+  } else if (t.tagName === 'IMG' && e.type === 'error') {
+    const id = t.dataset.iid; t.outerHTML = `<div class="jx-imgerr" data-iid="${E(id)}">Gambar gagal dimuat. <button data-a="jftximg" data-v="${E(id)}">Coba lagi</button></div>`;
+  }
+}
+// ---- penyimpanan otomatis (dikirim bertahap, bukan setiap ketukan) ----
+const jftAuth = () => ({ attemptId: S.X.att.id, secret: S.X.att.secret });
+function jftTake() { const X = S.X, p = X.pend; X.pend = { answers: {}, flags: {}, audio: {} }; return p; }
+function jftRestore(p) {
+  const X = S.X; Object.keys(p.answers).forEach(k => { if (!(k in X.pend.answers)) X.pend.answers[k] = p.answers[k]; });
+  Object.keys(p.flags).forEach(k => { if (!(k in X.pend.flags)) X.pend.flags[k] = p.flags[k]; });
+  Object.keys(p.audio).forEach(k => { X.pend.audio[k] = Math.max(X.pend.audio[k] || 0, p.audio[k]); });
+}
+function jftSync(r) { const X = S.X; if (r && r.serverNow) X.off = r.serverNow - Date.now(); if (r && r.endsAt) X.endsAt = r.endsAt; }
+const jftSettle = async () => { for (let i = 0; i < 60 && S.X && S.X.saving; i++) await jftSleep(100); };
+const jftLater = () => { const X = S.X; clearTimeout(X.deb); X.deb = setTimeout(jftFlush, 5000); };
+async function jftFlush() {
+  const X = S.X; if (!X || X.saving || X.mode !== 'exam' || X.timeUp) return;
+  const q = X.pend; if (!Object.keys(q.answers).length && !Object.keys(q.flags).length && !Object.keys(q.audio).length) return;
+  X.saving = true; const p = jftTake(); jftInd('Menyimpan…');
+  try {
+    const r = await apiRaw('jftSave', { ...jftAuth(), ...p }); jftSync(r); jftInd('Tersimpan');
+    if (r.status === 'finished' && S.X === X && X.mode === 'exam') jftShowResult(r.summary);
+  } catch (e) {
+    jftRestore(p); jftInd('Belum tersimpan, mencoba lagi…');
+    if (e.code === 'JFT_NOT_FOUND') jftDlg('<b>Sesi ujian tidak ditemukan</b><p class="mu">Sesi ini tidak dikenali server.</p><button class="p" style="width:100%" data-a="jftxclose">Tutup</button>');
+  }
+  X.saving = false;
+}
+// ---- waktu ----
+function jftTick() {
+  const X = S.X; if (!X || X.mode !== 'exam') return;
+  const rem = Math.max(0, X.endsAt - (Date.now() + X.off)), s = Math.ceil(rem / 1000), t = $('jx-t');
+  if (t) t.textContent = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
+  const w = $('jx-time'); if (w) w.classList.toggle('warn', rem < 300000);
+  if (rem <= 0 && !X.timeUp) jftTimeUp();
+}
+async function jftTimeUp() {
+  const X = S.X; X.timeUp = true; jftStopAudio();
+  jftDlg('<b>Waktu habis</b><p class="mu">Ujian diselesaikan otomatis. Jawaban yang sudah tersimpan sedang dinilai…</p>');
+  for (let i = 0; i < 20 && S.X === X && X.mode === 'exam'; i++) {
+    await jftSettle(); const p = jftTake();
+    try { const r = await apiRaw('jftSave', { ...jftAuth(), ...p }); jftSync(r); if (r.status === 'finished') return jftShowResult(r.summary); }
+    catch (e) { jftRestore(p); if (e.code === 'JFT_NOT_FOUND') break; }
+    await jftSleep(1500);
+  }
+  if (S.X === X && X.mode === 'exam') jftDlg('<b>Belum terhubung ke server</b><p class="mu">Waktu sudah habis, tetapi hasil belum dapat dihitung. Periksa koneksi internet lalu coba lagi.</p><button class="p" style="width:100%" data-a="jftxretry">Coba lagi</button>');
+}
+// ---- selesai sesi / selesai ujian ----
+function jftAskFinish() {
+  const X = S.X, c = jftCounts(), sec = X.st.sections.find(s => s.key === X.st.current);
+  if (!jftIsLast()) jftDlg(`<b>Selesaikan sesi ${E(sec.cat)}?</b><p>Terjawab <b>${c.cur}</b> dari ${c.curN} soal. Belum dijawab: <b>${c.curN - c.cur}</b>.</p><p class="mu">Jika Anda memilih Lanjutkan, sesi ini dikunci permanen dan tidak dapat dibuka atau diubah lagi. Soal kosong dihitung tidak dijawab.</p><div class="row"><button data-a="jftxrev">Review Sesi</button><button class="p" data-a="jftxcont">Lanjutkan</button></div>`);
+  else jftDlg(`<b>Selesaikan ujian?</b><p>Total soal: <b>${c.tot}</b><br>Sudah dijawab: <b>${c.ans}</b><br>Belum dijawab: <b>${c.tot - c.ans}</b><br>Sesi selesai: <b>${c.done}</b> dari ${c.n}</p><p class="mu">Sesi terakhir akan diselesaikan bersama ujian. Soal kosong dihitung salah.</p><div class="row"><button data-a="jftxrev">Kembali ke ujian</button><button class="p" data-a="jftxdone">Selesaikan ujian</button></div>`);
+}
+const jftFail = e => jftDlg(`<b>Gagal</b><p class="mu">${E(e.message)}</p><button class="p" style="width:100%" data-a="jftxrev">Kembali ke ujian</button>`);
+async function jftFinishSection() {
+  const X = S.X; jftDlg('<b>Menyimpan…</b><p class="mu">Mengunci sesi, mohon tunggu.</p>');
+  await jftSettle(); const p = jftTake();
+  try {
+    const r = await apiRaw('jftFinishSection', { ...jftAuth(), section: X.st.current, ...p }); jftSync(r.state);
+    if (r.expired || r.state.status === 'finished') return jftShowResult(r.state.summary);
+    X.st = r.state; X.pages = r.state.content.pages; X.pi = 0; X.answers = { ...r.state.answers }; X.flags = [...r.state.flags]; X.audio = { ...r.state.audio }; X.panel = false;
+    jftDlg(''); jftDrawAll(); jftInd('Sesi sebelumnya dikunci');
+  } catch (e) { jftRestore(p); jftFail(e); }
+}
+async function jftFinishTest() {
+  jftDlg('<b>Menyimpan…</b><p class="mu">Menghitung nilai, mohon tunggu.</p>');
+  await jftSettle(); const p = jftTake();
+  try { const r = await apiRaw('jftFinish', { ...jftAuth(), ...p }); jftShowResult(r.summary); }
+  catch (e) { jftRestore(p); jftFail(e); }
+}
+// ---- hasil ----
+function jftResultHTML(sum) {
+  const row = c => `<tr><td>${E(c.cat)}</td><td>${c.total}</td><td>${c.correct}</td><td>${c.wrong}</td><td>${c.empty}</td><td><b>${c.score}%</b></td></tr>`;
+  return `<div class="jx-res"><div class="jx-wrap"><div class="card" style="text-align:center"><div class="mu">Hasil ujian · ${E(sum.group)}</div><div class="jx-score">${sum.score}%</div><div class="mu">${sum.correct} benar dari ${sum.total} soal</div>${sum.reason === 'timeout' ? '<div class="sm" style="margin-top:6px">Waktu habis, ujian diselesaikan otomatis.</div>' : ''}</div>
+  <div class="grid"><div class="card"><div class="num" style="color:var(--ok)">${sum.correct}</div><div class="mu">Benar</div></div><div class="card"><div class="num" style="color:var(--no)">${sum.wrong}</div><div class="mu">Salah</div></div><div class="card" style="grid-column:1/-1"><div class="num">${sum.empty}</div><div class="mu">Kosong (dihitung salah)</div></div></div>
+  <div class="card"><b>Rincian kategori</b><table class="jx-tbl"><thead><tr><th>Kategori</th><th>Total</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th></tr></thead><tbody>${(sum.categories || []).map(row).join('')}</tbody></table></div>
+  <button class="p" style="width:100%" data-a="jftxclose">Tutup</button></div></div>`;
+}
+function jftTimers() { const X = S.X; if (X) { clearInterval(X.tick); clearInterval(X.auto); clearTimeout(X.deb); } }
+function jftShowResult(sum) {
+  const X = S.X; if (!X) return;
+  jftTimers(); jftStopAudio(); X.mode = 'result'; X.sum = sum;
+  kvSet('jftAtt', { ...X.att, done: true }).catch(() => {});   // agar hasil tetap terlihat setelah refresh
+  const ov = $('jftx') || jftOverlay(); ov.innerHTML = jftResultHTML(sum);
+}
+async function jftClose() {
+  jftTimers(); jftStopAudio(); const ov = $('jftx'); if (ov) ov.remove();
+  S.X = null; try { await kvSet('jftAtt', null); } catch (e) { /* abaikan */ }
+  $('shell').style.display = ''; S.tab = 'quiz'; S.J.open = true; S.J.view = 'list'; render(); window.scrollTo(0, 0);
+  if (S.auth) Promise.resolve().then(() => syncNow(true)).catch(() => {});   // riwayat hasil JFT (pengguna login) ikut tampil
+}
+// ---- memulai dan melanjutkan ujian ----
+function jftOpenExam(st, att) {
+  jftTimers();
+  const X = S.X = { att, st, pages: st.content.pages, pi: 0, answers: { ...st.answers }, flags: [...st.flags], audio: { ...st.audio }, max: st.audioMax, off: st.serverNow - Date.now(), endsAt: st.endsAt,
+    pend: { answers: {}, flags: {}, audio: {} }, saving: false, mode: 'exam', panel: false, timeUp: false, name: st.group.name };
+  jftMount(); jftDrawAll();
+  X.tick = setInterval(jftTick, 500); X.auto = setInterval(jftFlush, 15000); jftTick();
+}
+async function jftBegin() {
+  const J = S.J, g = jftGroup(); if (!g || J.starting) return;
+  J.starting = true; J.msg = ''; render();
+  try {
+    const st = await apiRaw('jftStart', { groupId: g.id, userToken: S.auth?.token || '' });
+    const att = { id: st.attempt.id, secret: st.attempt.secret, gid: g.id, name: g.name };
+    await kvSet('jftAtt', att); J.starting = false; jftOpenExam(st, att);
+  } catch (x) { J.starting = false; J.msg = 'Gagal memulai ujian: ' + x.message; render(); }
+}
+async function jftResume() {
+  if (S.X) return;
+  const att = await kvGet('jftAtt'); if (!att || !att.id) return;
+  try {
+    const st = await apiRaw('jftState', { attemptId: att.id, secret: att.secret });
+    if (S.X) return;
+    if (st.status === 'active') jftOpenExam(st, att);
+    else { S.X = { att, mode: 'result' }; jftShowResult(st.summary); }
+  } catch (e) { if (e.code === 'JFT_NOT_FOUND') kvSet('jftAtt', null).catch(() => {}); }   // gangguan koneksi: simpan, coba lagi nanti
+}
+document.addEventListener('visibilitychange', () => { if (S.X && S.X.mode === 'exam') { if (document.hidden) jftFlush(); else jftTick(); } });
+// ---- aksi di layar ujian ----
+async function jftxAct(a, v) {
+  const X = S.X; if (!X) return;
+  if (a === 'jftxclose') return jftClose();
+  if (X.mode !== 'exam') return;
+  if (a === 'jftxans') {
+    const [qid, o] = v.split('|'); if (X.timeUp || !X.pages[X.pi].questions.some(q => q.qid === qid)) return;
+    X.answers[qid] = +o; X.pend.answers[qid] = +o; jftLater();
+    $('jx-main').querySelectorAll(`.jx-q[data-q="${qid}"] .jx-opt`).forEach(b => b.classList.toggle('sel', b.dataset.v === v));
+  }
+  else if (a === 'jftxprev') jftGo(X.pi - 1);
+  else if (a === 'jftxnext') { if (X.pi >= X.pages.length - 1) jftAskFinish(); else jftGo(X.pi + 1); }
+  else if (a === 'jftxflag') { const pid = X.pages[X.pi].pid, i = X.flags.indexOf(pid), on = i < 0; if (on) X.flags.push(pid); else X.flags.splice(i, 1); X.pend.flags[pid] = on; jftLater(); jftHead(); }
+  else if (a === 'jftxgrid') { X.panel = !X.panel; $('jx-panel').innerHTML = X.panel ? jftPanelHTML() : ''; }
+  else if (a === 'jftxgridx') { X.panel = false; $('jx-panel').innerHTML = ''; }
+  else if (a === 'jftxgo') jftGo(+v);
+  else if (a === 'jftxfin') { X.panel = false; $('jx-panel').innerHTML = ''; jftAskFinish(); }
+  else if (a === 'jftxrev') jftDlg('');
+  else if (a === 'jftxcont') await jftFinishSection();
+  else if (a === 'jftxdone') await jftFinishTest();
+  else if (a === 'jftxplay') jftPlayAudio(v);
+  else if (a === 'jftximg') { const d = $('jx-main').querySelector(`.jx-imgerr[data-iid="${v}"]`); if (d) d.outerHTML = jftImgHTML(v, true); }
+  else if (a === 'jftxretry') { X.timeUp = false; jftTick(); }
+}
+function jftGo(i) {
+  const X = S.X; if (i < 0 || i >= X.pages.length) return;
+  X.pi = i; X.panel = false; jftDrawAll(); jftFlush();
+}
+
 function render() {
   const t = { home: 'Beranda', materi: 'Materi', card: 'Flashcard', quiz: 'Latihan', review: 'Review', stat: 'Statistik', set: 'Setelan' };
   $('hd').innerHTML = 'Ayo Benkyō <small>' + (TT[S.tab] || '') + '</small>';
@@ -774,6 +1062,7 @@ R.addEventListener('change', async e => {
   if (e.target.id === 'imp' && e.target.files[0]) { try { S.msgA = 'Impor selesai: ' + await importBackup(e.target.files[0]) + ' jawaban baru digabungkan.'; } catch (x) { S.msgA = 'Gagal: ' + x.message; } render(); }
 });
 init();
+setTimeout(() => jftResume().catch(() => {}), 800);   // lanjutkan ujian JFT jika halaman disegarkan saat ujian
 })();
 </script>
 <!-- SELESAI SALIN -->
