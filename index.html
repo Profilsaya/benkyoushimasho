@@ -214,7 +214,7 @@ function vHome() {
   <div class="card"><div class="num">${due}</div><div class="mu">Perlu diulang hari ini</div></div></div>
   <div class="card"><b>Target harian</b><div class="row" style="align-items:center"><span>${done} / ${S.target} aktivitas hari ini</span><span style="flex:0 0 auto"><button data-a="tg" data-v="-5">−</button> <button data-a="tg" data-v="5">+</button></span></div>${bar(0, pct)}</div>
   <div class="row"><button class="p" data-a="tab" data-v="card">Mulai belajar</button><button class="p" data-a="tab" data-v="quiz">Mulai latihan</button></div>
-  <div class="row" style="margin-bottom:12px"><button data-a="tab" data-v="review">Review (${due})</button></div>
+  <div class="row" style="margin-bottom:12px"><button data-a="tab" data-v="review">Review (${due})</button><button data-a="jftopen">Latihan Soal JFT</button></div>
   <div data-adslot="big"></div>
   <div class="card"><b>Aktivitas terakhir</b>${S.hist.slice(-5).reverse().map(h => `<div class="item" style="cursor:default"><span>${new Date(h.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}<div class="sm">${h.source === 'review' ? 'Review' : h.mode} · ${E(h.jenis)}</div></span><b>${Math.round(h.benar / h.total * 100)}%</b></div>`).join('') || '<p class="mu">Belum ada latihan.</p>'}</div>
   <div class="card mu">Mode Guest: progres tersimpan di browser ini. Menghapus data situs/browser dapat menghapus progres. Buka Statistik untuk mengekspor cadangan.</div>`;
@@ -396,7 +396,7 @@ function resultV() {
   <div class="row">${bad ? '<button class="p" data-a="qretry">Ulangi yang salah</button>' : ''}<button data-a="qnew">Latihan baru</button><button data-a="home">Beranda</button></div><div data-adslot="big"></div><h3>Pembahasan</h3>` +
   r.ans.map(a => { const w = byId(a.q.id); return `<div class="card"><b class="${a.ok ? '' : 'err'}">${a.ok ? '✓' : '✗'} ${JN[a.q.t]}</b><div class="jp">${E(w.kanji)}</div><div class="sm">${E(lbl(w))} · ${E(w.furi)} · ${E(w.arti)}</div>${a.q.t === 'tulis' ? '' : `<div>Jawaban benar: <b>${E(a.q.ans)}</b></div>${a.ok ? '' : `<div class="err">Jawabanmu: ${E(a.given)}</div>`}`}<div class="sm">${E(w.kalimat)} — ${E(w.artiKalimat)}</div></div>`; }).join('');
 }
-const vQuiz = () => !S.Q.run ? setupV() : S.Q.run.done ? resultV() : questionV();
+const vQuiz = () => S.J.open ? vJft() : !S.Q.run ? jftEntry() + setupV() : S.Q.run.done ? resultV() : questionV();
 function initCanvas() {
   const c = $('cv'); if (!c) return; const x = c.getContext('2d'), r = S.Q.run; let cs = null;
   const draw = () => {
@@ -653,6 +653,46 @@ const bl = id => (S.books.find(b => b.id === id) || {}).label || id;
 const lbl = w => bl(w.book) + ' · ' + w.bab + (w.src === 'kj' ? ' · Kanji' : '');   // contoh: A2.2 · L5 · Kanji
 const titleCase = t => t.trim().replace(/\s+/g, ' ').toLowerCase().replace(/(^|[ '\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());   // budi santoso -> Budi Santoso
 const srcUI = () => `<div class="chips">${[['all', 'Semua'], ['bk', 'Kotoba'], ['kj', 'Kanji']].map(([k, l]) => `<button class="${S.src === k ? 'on' : ''}" data-a="src" data-v="${k}">${l}</button>`).join('')}</div>`;
+// ====== LATIHAN SOAL JFT (Tahap 4a: menu, daftar kelompok, halaman persiapan) ======
+Object.assign(S, { J: { open: false, view: 'list', groups: null, loading: false, err: '', gid: '', msg: '' } });
+const jftEntry = () => `<div class="card"><b>Latihan Soal JFT</b><div class="mu">Simulasi ujian JFT-Basic A2: timer 60 menit, sesi berurutan, dan review jawaban.</div><div class="row"><button class="p" data-a="jftopen">Buka Latihan Soal JFT</button></div></div>`;
+const jftGroup = () => (S.J.groups || []).find(g => g.id === S.J.gid);
+async function jftLoadGroups() {
+  const J = S.J; J.loading = true; J.err = ''; render();
+  try { J.groups = (await apiRaw('jftList')).groups; } catch (x) { J.err = x.message; }
+  J.loading = false; render();
+}
+function vJft() {
+  const J = S.J, g = J.view === 'prep' ? jftGroup() : null;
+  if (g) {
+    const rules = ['Waktu 60 menit untuk seluruh ujian, dihitung sejak tombol Mulai ditekan. Menyegarkan halaman tidak mereset timer.',
+      'Sesi dikerjakan berurutan. Setelah menekan Lanjutkan, sesi sebelumnya dikunci dan tidak dapat dibuka lagi.',
+      g.sections.some(s => s.key === 'listen') ? 'Setiap file audio hanya dapat diputar 2 kali.' : '',
+      'Jawaban tersimpan otomatis dan dapat diubah selama sesinya masih terbuka.',
+      'Soal yang tidak dijawab dihitung salah.'].filter(Boolean);
+    return `<button data-a="jftlist" style="margin-bottom:12px">‹ Kelompok soal</button>
+    <div class="card"><b style="font-size:18px">${E(g.name)}</b> <span class="tag">${g.total} soal</span>
+    <div style="margin-top:10px">${g.sections.map((s, i) => `<div class="item" style="cursor:default"><span>${i + 1}. ${E(s.cat)}</span><b>${s.count} soal</b></div>`).join('')}</div></div>
+    <div class="card"><b>Sebelum mulai</b><ul class="mu" style="padding-left:20px;margin:8px 0 0">${rules.map(r => `<li>${E(r)}</li>`).join('')}</ul></div>
+    ${S.auth ? '' : '<div class="card mu">Mode Guest: hasil ujian tidak masuk riwayat. Masuk di Setelan agar hasil tersimpan.</div>'}
+    ${J.msg ? `<div class="card err">${E(J.msg)}</div>` : ''}
+    <button class="p" style="width:100%" data-a="jftstart">Mulai</button>`;
+  }
+  const body = J.loading ? skRows(4)
+    : J.err ? `<div class="card err">${E(J.err)}<div class="row"><button data-a="jftreload">Coba lagi</button></div></div>`
+    : !(J.groups || []).length ? '<div class="card mu">Belum ada kelompok soal.</div>'
+    : `<div class="card" style="padding:4px 14px">${J.groups.map(x => `<div class="item" data-a="jftpick" data-v="${E(x.id)}"><div><b>${E(x.name)}</b><div class="sm">${x.total} soal · ${x.sections.map(s => E(s.cat) + ' ' + s.count).join(' · ')}</div></div><span class="tag">Pilih</span></div>`).join('')}</div>`;
+  return `<button data-a="jftback" style="margin-bottom:12px">‹ Latihan</button><div class="card"><b style="font-size:18px">Latihan Soal JFT</b><div class="mu">Pilih kelompok soal untuk memulai simulasi ujian.</div></div>` + body;
+}
+async function jftAct(a, v) {
+  const J = S.J;
+  if (a === 'jftopen') { S.tab = 'quiz'; $('m').innerHTML = ''; J.open = true; J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); if (!J.groups) await jftLoadGroups(); }
+  else if (a === 'jftback') { J.open = false; render(); window.scrollTo(0, 0); }
+  else if (a === 'jftreload') await jftLoadGroups();
+  else if (a === 'jftpick') { J.gid = v; J.view = 'prep'; J.msg = ''; render(); window.scrollTo(0, 0); }
+  else if (a === 'jftlist') { J.view = 'list'; J.msg = ''; render(); window.scrollTo(0, 0); }
+  else if (a === 'jftstart') { J.msg = 'Layar ujian dipasang di Tahap 4b. Timer belum dimulai.'; render(); }
+}
 function render() {
   const t = { home: 'Beranda', materi: 'Materi', card: 'Flashcard', quiz: 'Latihan', review: 'Review', stat: 'Statistik', set: 'Setelan' };
   $('hd').innerHTML = 'Ayo Benkyō <small>' + (TT[S.tab] || '') + '</small>';
@@ -669,7 +709,8 @@ R.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el || el.matches('select,input')) return;   // jangan render ulang saat memilih dropdown
   if (el.classList.contains('modal') && e.target !== el) return;   // klik di dalam kotak tidak menutup
   const a = el.dataset.a, v = el.dataset.v, F = S.F;
-  if (a === 'tab') { $('m').innerHTML = ''; S.tab = v; S.shown = 80; if ((v === 'review' || v === 'stat') && !allReady()) { S.loading = true; render(); try { await loadAll(); } catch (x) { S.err = x.message; } S.loading = false; } if (v === 'card') buildDeck(); }
+  if (a.startsWith('jft')) { await jftAct(a, v); return; }   // Latihan Soal JFT (ditangani di blok JFT)
+  if (a === 'tab') { $('m').innerHTML = ''; S.J.open = false; S.tab = v; S.shown = 80; if ((v === 'review' || v === 'stat') && !allReady()) { S.loading = true; render(); try { await loadAll(); } catch (x) { S.err = x.message; } S.loading = false; } if (v === 'card') buildDeck(); }
   else if (a === 'book') { S.sel = S.sel.includes(v) ? S.sel.filter(x => x !== v) : S.sel.concat(v); if (!S.sel.length) S.sel = [v]; kvSet('sel', S.sel); S.bab = ''; S.cats = []; if (!S.sel.every(ready)) { S.busy = true; render(); try { await loadWords(); } catch (x) { S.err = x.message; } S.busy = false; } if (S.tab === 'card') buildDeck(); }
   else if (a === 'more') S.shown += 80;
   else if (a === 'det') return detail(v);
